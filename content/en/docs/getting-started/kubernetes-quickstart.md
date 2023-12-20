@@ -148,6 +148,7 @@ Helm is the simplest way to deploy Falco and Falcosidekick. In this section, you
     ```plain
     kubectl create namespace falco
     ```
+### Option A - Slack Notification and FalcoSidekick
 
 * Use Helm to install Falco and Falcosidekick. Notice we are specifying the eBPF probe and the information to forward any alerts with a priority higher than *Notice* to our Slack server. Be sure to change the last parameter from *changeme* to your name. 
 
@@ -165,6 +166,18 @@ Helm is the simplest way to deploy Falco and Falcosidekick. In this section, you
 Be sure to change the last parameter from *changeme* to your name.
 
 {{% /pageinfo %}}
+
+### Option B - Teams Notification and FalcoSidekick UI
+
+* Use Helm to install Falco and Falcosidekick. Notice we are specifying the eBPF probe and the information to forward any alerts with a priority higher than *Notice* to your [Teams incomming webhook](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook?tabs=dotnet). 
+
+    ```plain
+    helm install falco -n falco --set driver.kind=ebpf --set tty=true falcosecurity/falco \
+    --set falcosidekick.enabled=true --set falcosidekick.webui.enabled=true --set falcosidekick.webui.redis.storageEnabled=false \
+    --set falcosidekick.config.teams.webhookurl="https://xxxxx.webhook.office.com/webhookb2/xxxxxxxxx/IncomingWebhook/xxxxxxxxxx" \
+    --set falcosidekick.config.teams.minimumpriority=notice \
+    --set falcosidekick.config.teams.activityimage="https://raw.githubusercontent.com/falcosecurity/falcosidekick/master/imgs/falcosidekick_color.png"
+    ```
 
 * Wait for the Falco and Falcosidekick pods to come online.
 
